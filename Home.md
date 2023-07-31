@@ -74,3 +74,39 @@ Latitude refers to how far north or south you are (which corresponds to the play
 * `max_z` - The Z coordinate of the south pole. Has an effect only if `world_height_type` = `CONSTANT`.
 * `min_z_margin` - Shifts the Z coordinate of the north pole to be further away from the equator. Useful mainly if `world_height_type` = `BORDER`, because the actual lighting (that affects mob spawning) does not correspond to the apparent lighting near the poles (as the sun is always above the horizon).
 * `max_z_margin` - Shifts the Z coordinate of the south pole to be further away from the equator. Useful mainly if `world_height_type` = `BORDER`, because the actual lighting (that affects mob spawning) does not correspond to the apparent lighting near the poles (as the sun is always above the horizon).
+
+## Resource Packs
+Certain features of the mod (currently just the stars) can be configured using resource packs. This wiki presumes you already know how to make a resource pack, otherwise, you might find useful information on the [Minecraft Wiki](https://minecraft.fandom.com/wiki/Tutorials/Creating_a_resource_pack).
+### Stars
+To edit the stars used by the mod, create a `caelum` folder inside your `assets` folder. Inside the `caelum` folder create a `stars` folder, resulting in the `assets\caelum\stars` structure. If you use any namespace other than `caelum`, it will not work.
+
+Inside the `stars` folder you can create as many `.json` files as you want, though I recommend having only one called `stars.json`
+
+The structure of the `.json` files should look like this:
+```json
+{
+  "replace": false,
+  "stars": [
+  ]
+}
+```
+* `replace` affects whether the stars defined by this `.json` file should be added to the already loaded ones, or whether previously loaded stars should be removed.
+* `stars` is an array of star objects.
+
+Each star is represented by a `json` object like this:
+```json
+{
+   "name":"HD48915",
+   "ascension":1.7677943505,
+   "declination":-0.2917512599,
+   "magnitude":-1.46,
+   "color":"587dff"
+}
+```
+* `name` does not really have an effect on the game, it just makes it easier to navigate the .json files and debug what star is where during development.
+* `ascension` represents the ascension of the star in radians
+* `declination` represents the declination of the star in radians
+* `magnitude` represents the apparent magnitude of the star
+* `color` is a hexadecimal representation of the color of the star
+
+The sky in the game is rotated so that the stars that at should be at the north are at the north. The default `stars.json` was generated from the data from [BSC5P-JSON-XYZ](https://github.com/frostoven/BSC5P-JSON-XYZ) by [Frostoven](https://github.com/frostoven).
