@@ -60,6 +60,7 @@ Here is an explanation of these properties:
 ### Earth
 * `orbit_period` - determines how long in ticks it takes for the Earth to finish its orbit, basically how long a year takes. This currently affects only the rotation of the stars as slowly over the course of the year you will be able to see from given position different constellations. Setting this to `0` will disable this rotation.
 ### Stars
+Any changes to these properties require you to reload resources to take effect. This can be done by pressing `F3 + T` in-game, changing resource packs or restarting the game.
 * `stars_type` - Determines whether to use the Vanilla, Caelum, or none stars.
 * `max_magnitude` - Each of the custom stars has an [apparent magnitude value](https://en.wikipedia.org/wiki/Apparent_magnitude), that determines how bright the star is, with larger values meaning dimmer. Stars with a magnitude above this value are not rendered. Has an effect only if `stars_type` = `custom`.
 * `star_brightness` - Controls the brightness/opacity of the stars. Has an effect only if `stars_type` = `custom`.
